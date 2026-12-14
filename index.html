@@ -52,149 +52,283 @@
       </div>
     </header>
 
-    <nav class="mode-bar" aria-label="Pilih mode konversi">
-      <button type="button" class="mode-btn" data-mode="auto" aria-pressed="true">Semua Format</button>
-      <button type="button" class="mode-btn" data-mode="pdf-docx" aria-pressed="false">PDF → Word</button>
-      <button type="button" class="mode-btn" data-mode="pdf-xlsx" aria-pressed="false">PDF → Excel</button>
-      <button type="button" class="mode-btn" data-mode="pdf-jpg" aria-pressed="false">PDF → JPG</button>
-      <button type="button" class="mode-btn" data-mode="docx-pdf" aria-pressed="false">Word → PDF</button>
-      <button type="button" class="mode-btn" data-mode="xlsx-pdf" aria-pressed="false">Excel → PDF</button>
-      <button type="button" class="mode-btn" data-mode="img-pdf" aria-pressed="false">Gambar → PDF</button>
-    </nav>
+    <div class="workspace-tabs" role="tablist" aria-label="Pilih fitur aplikasi">
+      <button id="tab-convert" type="button" role="tab" class="ws-tab" aria-selected="true" aria-controls="panel-convert">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polyline points="16 3 21 3 21 8" /><line x1="4" y1="20" x2="21" y2="3" />
+          <polyline points="21 16 21 21 16 21" /><line x1="15" y1="15" x2="21" y2="21" />
+        </svg>
+        Konversi File
+      </button>
+      <button id="tab-editor" type="button" role="tab" class="ws-tab" aria-selected="false" aria-controls="panel-editor">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="3" y="3" width="7" height="9" rx="1" /><rect x="14" y="3" width="7" height="5" rx="1" />
+          <rect x="14" y="12" width="7" height="9" rx="1" /><rect x="3" y="16" width="7" height="5" rx="1" />
+        </svg>
+        Atur &amp; Edit Halaman PDF
+      </button>
+    </div>
 
-    <main class="workspace">
-      <div id="alert-banner" class="alert-banner hidden" role="alert">
-        <div>
-          <strong id="alert-title">Perhatian</strong>
-          <span id="alert-message"></span>
-        </div>
-        <button id="alert-close" class="alert-close" type="button">Tutup</button>
-      </div>
+    <div id="panel-convert" role="tabpanel" aria-labelledby="tab-convert">
+      <nav class="mode-bar" aria-label="Pilih mode konversi">
+        <button type="button" class="mode-btn" data-mode="auto" aria-pressed="true">Semua Format</button>
+        <button type="button" class="mode-btn" data-mode="pdf-docx" aria-pressed="false">PDF → Word</button>
+        <button type="button" class="mode-btn" data-mode="pdf-xlsx" aria-pressed="false">PDF → Excel</button>
+        <button type="button" class="mode-btn" data-mode="pdf-jpg" aria-pressed="false">PDF → JPG</button>
+        <button type="button" class="mode-btn" data-mode="docx-pdf" aria-pressed="false">Word → PDF</button>
+        <button type="button" class="mode-btn" data-mode="xlsx-pdf" aria-pressed="false">Excel → PDF</button>
+        <button type="button" class="mode-btn" data-mode="img-pdf" aria-pressed="false">Gambar → PDF</button>
+      </nav>
 
-      <section
-        id="dropzone"
-        class="dropzone"
-        role="button"
-        tabindex="0"
-        aria-label="Unggah beberapa file atau seret dan lepas ke area ini"
-      >
-        <input
-          id="file-input"
-          type="file"
-          class="sr-only"
-          multiple
-          accept=".pdf,.docx,.xlsx,.xls,.csv,.jpg,.jpeg,.png,.webp"
-        />
-        <div class="dropzone-left">
-          <div class="dropzone-icon" aria-hidden="true">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
-              <polyline points="17 8 12 3 7 8" />
-              <line x1="12" y1="3" x2="12" y2="15" />
-            </svg>
+      <main class="workspace">
+        <div id="alert-banner" class="alert-banner hidden" role="alert">
+          <div>
+            <strong id="alert-title">Perhatian</strong>
+            <span id="alert-message"></span>
           </div>
-          <div class="dropzone-copy">
-            <p id="dropzone-title" class="dropzone-title">Seret &amp; lepas file di sini, atau klik untuk memilih</p>
-            <p id="dropzone-sub" class="dropzone-sub">Mendukung unggah banyak file sekaligus tanpa batas ukuran &amp; jumlah</p>
-          </div>
+          <button id="alert-close" class="alert-close" type="button">Tutup</button>
         </div>
 
-        <div class="dropzone-formats" aria-hidden="true">
-          <span class="format-chip">PDF</span>
-          <span class="format-chip">DOCX</span>
-          <span class="format-chip">XLSX / XLS</span>
-          <span class="format-chip">JPG / PNG</span>
-        </div>
-
-        <span id="dropzone-add-btn" class="btn-pick-inline hidden" aria-hidden="true">
-          + Tambah File
-        </span>
-      </section>
-
-      <section id="queue-card" class="queue-card hidden" aria-label="Daftar file untuk dikonversi">
-        <div class="queue-toolbar">
-          <div class="queue-summary">
-            <span id="queue-count" class="queue-count">0 file</span>
-            <span id="queue-size" class="queue-meta">0 KB</span>
+        <section
+          id="dropzone"
+          class="dropzone"
+          role="button"
+          tabindex="0"
+          aria-label="Unggah beberapa file atau seret dan lepas ke area ini"
+        >
+          <input
+            id="file-input"
+            type="file"
+            class="sr-only"
+            multiple
+            accept=".pdf,.docx,.xlsx,.xls,.csv,.jpg,.jpeg,.png,.webp"
+          />
+          <div class="dropzone-left">
+            <div class="dropzone-icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                <polyline points="17 8 12 3 7 8" />
+                <line x1="12" y1="3" x2="12" y2="15" />
+              </svg>
+            </div>
+            <div class="dropzone-copy">
+              <p id="dropzone-title" class="dropzone-title">Seret &amp; lepas file di sini, atau klik untuk memilih</p>
+              <p id="dropzone-sub" class="dropzone-sub">Mendukung unggah banyak file sekaligus tanpa batas ukuran &amp; jumlah</p>
+            </div>
           </div>
 
-          <div class="toolbar-controls">
-            <label id="batch-pdf-target-wrap" class="inline-control hidden">
-              <span>Semua PDF ke:</span>
-              <select id="batch-pdf-target" class="select-sm" aria-label="Ubah format tujuan semua file PDF">
-                <option value="docx">Word (DOCX)</option>
-                <option value="xlsx">Excel (XLSX)</option>
-                <option value="jpg">Gambar (JPG)</option>
-              </select>
-            </label>
-
-            <label id="dpi-option-wrap" class="inline-control hidden">
-              <span>Resolusi JPG:</span>
-              <select id="dpi-select" class="select-sm" aria-label="Resolusi gambar JPG">
-                <option value="150">150 DPI (Cepat)</option>
-                <option value="200" selected>200 DPI (Tajam)</option>
-                <option value="300">300 DPI (Cetak)</option>
-              </select>
-            </label>
-
-            <label id="img-page-wrap" class="inline-control hidden">
-              <span>Halaman Gambar:</span>
-              <select id="img-page-select" class="select-sm" aria-label="Ukuran halaman PDF untuk gambar">
-                <option value="fit" selected>Sesuai Gambar</option>
-                <option value="a4">A4 (Margin Rapi)</option>
-              </select>
-            </label>
+          <div class="dropzone-formats" aria-hidden="true">
+            <span class="format-chip">PDF</span>
+            <span class="format-chip">DOCX</span>
+            <span class="format-chip">XLSX / XLS</span>
+            <span class="format-chip">JPG / PNG</span>
           </div>
-        </div>
 
-        <div id="merge-images-bar" class="merge-bar hidden">
-          <span class="merge-bar-text">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <rect x="3" y="3" width="18" height="18" rx="2" ry="2" />
-              <circle cx="8.5" cy="8.5" r="1.5" />
-              <polyline points="21 15 16 10 5 21" />
-            </svg>
-            <span id="merge-images-label">Beberapa gambar terdeteksi.</span>
+          <span id="dropzone-add-btn" class="btn-pick-inline hidden" aria-hidden="true">
+            + Tambah File
           </span>
-          <button id="btn-merge-images" type="button" class="btn btn-secondary" style="padding:0.38rem 0.8rem;font-size:0.78rem;">
-            Gabungkan Semua Gambar ke 1 PDF
+        </section>
+
+        <section id="queue-card" class="queue-card hidden" aria-label="Daftar file untuk dikonversi">
+          <div class="queue-toolbar">
+            <div class="queue-summary">
+              <span id="queue-count" class="queue-count">0 file</span>
+              <span id="queue-size" class="queue-meta">0 KB</span>
+            </div>
+
+            <div class="toolbar-controls">
+              <label id="batch-pdf-target-wrap" class="inline-control hidden">
+                <span>Semua PDF ke:</span>
+                <select id="batch-pdf-target" class="select-sm" aria-label="Ubah format tujuan semua file PDF">
+                  <option value="docx">Word (DOCX)</option>
+                  <option value="xlsx">Excel (XLSX)</option>
+                  <option value="jpg">Gambar (JPG)</option>
+                </select>
+              </label>
+
+              <label id="dpi-option-wrap" class="inline-control hidden">
+                <span>Resolusi JPG:</span>
+                <select id="dpi-select" class="select-sm" aria-label="Resolusi gambar JPG">
+                  <option value="150">150 DPI (Cepat)</option>
+                  <option value="200" selected>200 DPI (Tajam)</option>
+                  <option value="300">300 DPI (Cetak)</option>
+                </select>
+              </label>
+
+              <label id="img-page-wrap" class="inline-control hidden">
+                <span>Halaman Gambar:</span>
+                <select id="img-page-select" class="select-sm" aria-label="Ukuran halaman PDF untuk gambar">
+                  <option value="fit" selected>Sesuai Gambar</option>
+                  <option value="a4">A4 (Margin Rapi)</option>
+                </select>
+              </label>
+            </div>
+          </div>
+
+          <div id="merge-images-bar" class="merge-bar hidden">
+            <span class="merge-bar-text">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="3" y="3" width="18" height="18" rx="2" ry="2" />
+                <circle cx="8.5" cy="8.5" r="1.5" />
+                <polyline points="21 15 16 10 5 21" />
+              </svg>
+              <span id="merge-images-label">Beberapa gambar terdeteksi.</span>
+            </span>
+            <button id="btn-merge-images" type="button" class="btn btn-secondary" style="padding:0.38rem 0.8rem;font-size:0.78rem;">
+              Gabungkan Semua Gambar ke 1 PDF
+            </button>
+          </div>
+
+          <ul id="file-list" class="file-list"></ul>
+
+          <div class="queue-footer">
+            <div class="footer-left">
+              <button id="btn-clear-all" type="button" class="btn btn-ghost-danger">
+                Hapus Semua
+              </button>
+            </div>
+            <div class="footer-right">
+              <button id="btn-download-all" type="button" class="btn btn-success hidden">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                  <polyline points="7 10 12 15 17 10" />
+                  <line x1="12" y1="15" x2="12" y2="3" />
+                </svg>
+                <span id="btn-download-all-label">Download All (ZIP)</span>
+              </button>
+              <button id="btn-convert-all" type="button" class="btn btn-primary">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="16 3 21 3 21 8" />
+                  <line x1="4" y1="20" x2="21" y2="3" />
+                  <polyline points="21 16 21 21 16 21" />
+                  <line x1="15" y1="15" x2="21" y2="21" />
+                  <line x1="4" y1="4" x2="9" y2="9" />
+                </svg>
+                <span id="btn-convert-label">Convert Sekarang</span>
+              </button>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <div id="panel-editor" class="hidden" role="tabpanel" aria-labelledby="tab-editor">
+      <div class="workspace">
+        <div id="editor-alert" class="alert-banner hidden" role="alert">
+          <div>
+            <strong id="editor-alert-title">Perhatian</strong>
+            <span id="editor-alert-msg"></span>
+          </div>
+          <button id="editor-alert-close" class="alert-close" type="button">Tutup</button>
+        </div>
+
+        <section
+          id="editor-dropzone"
+          class="dropzone"
+          role="button"
+          tabindex="0"
+          aria-label="Unggah file PDF untuk mengatur atau mengedit halaman"
+        >
+          <input id="editor-file-input" type="file" class="sr-only" accept=".pdf,application/pdf" />
+          <div class="dropzone-left">
+            <div class="dropzone-icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="3" width="7" height="9" rx="1" /><rect x="14" y="3" width="7" height="5" rx="1" />
+                <rect x="14" y="12" width="7" height="9" rx="1" /><rect x="3" y="16" width="7" height="5" rx="1" />
+              </svg>
+            </div>
+            <div class="dropzone-copy">
+              <p class="dropzone-title">Seret &amp; lepas file PDF untuk diatur halamannya</p>
+              <p class="dropzone-sub">Hapus halaman, geser urutan halaman, ubah Portrait / Landscape, atau hapus bagian tertentu lalu simpan</p>
+            </div>
+          </div>
+          <div class="dropzone-formats" aria-hidden="true">
+            <span class="format-chip">Hapus Halaman</span>
+            <span class="format-chip">Geser Urutan</span>
+            <span class="format-chip">Portrait / Landscape</span>
+            <span class="format-chip">Hapus Bagian</span>
+          </div>
+        </section>
+
+        <section id="editor-workspace" class="queue-card hidden" aria-label="Editor halaman PDF">
+          <div class="editor-toolbar">
+            <div class="editor-file-meta">
+              <span id="editor-filename" class="queue-count">dokumen.pdf</span>
+              <span id="editor-page-summary" class="queue-meta">0 halaman</span>
+            </div>
+            <div class="editor-batch-actions">
+              <button id="btn-all-portrait" type="button" class="btn-chip" title="Ubah semua halaman menjadi Portrait">Semua Portrait</button>
+              <button id="btn-all-landscape" type="button" class="btn-chip" title="Ubah semua halaman menjadi Landscape">Semua Landscape</button>
+              <button id="btn-rotate-all" type="button" class="btn-chip" title="Putar semua halaman 90 derajat">↻ Putar Semua</button>
+              <button id="btn-reset-pages" type="button" class="btn-chip" title="Kembalikan semua halaman ke kondisi awal">Reset Semua</button>
+              <button id="btn-change-pdf" type="button" class="btn-chip">Ganti PDF</button>
+            </div>
+          </div>
+
+          <p class="editor-hint">
+            Tip: Seret kartu halaman (atau klik <strong>← / →</strong>) untuk menggeser urutan, klik <strong>↻ 90°</strong> untuk mengubah Portrait/Landscape, atau klik <strong>Hapus Bagian</strong> untuk menutup area tertentu pada halaman.
+          </p>
+
+          <div id="editor-loading" class="editor-loading hidden">
+            <span id="editor-loading-text">Memuat halaman PDF...</span>
+          </div>
+
+          <div id="editor-pages-grid" class="pages-grid"></div>
+
+          <div class="queue-footer">
+            <div class="footer-left">
+              <span class="queue-meta">Disimpan langsung tanpa watermark &amp; tanpa kompresi ulang teks</span>
+            </div>
+            <div class="footer-right">
+              <button id="btn-save-pdf" type="button" class="btn btn-success">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z" />
+                  <polyline points="17 21 17 13 7 13 7 21" />
+                  <polyline points="7 3 7 8 15 8" />
+                </svg>
+                <span id="btn-save-label">Simpan &amp; Download PDF</span>
+              </button>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <!-- Modal Hapus Bagian di Dalam Halaman -->
+    <div id="erase-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="erase-modal-title">
+      <div class="modal-dialog">
+        <div class="modal-header">
+          <div>
+            <h2 id="erase-modal-title" class="modal-title">Hapus Bagian Halaman</h2>
+            <p class="modal-sub">Klik &amp; seret pada halaman untuk menutup bagian yang ingin dihapus (berwarna putih bersih saat disimpan).</p>
+          </div>
+          <button id="btn-erase-close-x" type="button" class="btn-remove" aria-label="Tutup dialog">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="18" y1="6" x2="6" y2="18" /><line x1="6" y1="6" x2="18" y2="18" />
+            </svg>
           </button>
         </div>
 
-        <ul id="file-list" class="file-list"></ul>
+        <div class="modal-body">
+          <canvas id="erase-canvas" class="erase-canvas"></canvas>
+        </div>
 
-        <div class="queue-footer">
+        <div class="modal-footer">
           <div class="footer-left">
-            <button id="btn-clear-all" type="button" class="btn btn-ghost-danger">
-              Hapus Semua
-            </button>
+            <span id="erase-area-count" class="queue-meta">0 area dipilih</span>
+            <button id="btn-erase-undo" type="button" class="btn-chip" disabled>Undo Area</button>
+            <button id="btn-erase-clear" type="button" class="btn-chip" disabled>Bersihkan Semua</button>
           </div>
           <div class="footer-right">
-            <button id="btn-download-all" type="button" class="btn btn-success hidden">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
-                <polyline points="7 10 12 15 17 10" />
-                <line x1="12" y1="15" x2="12" y2="3" />
-              </svg>
-              <span id="btn-download-all-label">Download All (ZIP)</span>
-            </button>
-            <button id="btn-convert-all" type="button" class="btn btn-primary">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <polyline points="16 3 21 3 21 8" />
-                <line x1="4" y1="20" x2="21" y2="3" />
-                <polyline points="21 16 21 21 16 21" />
-                <line x1="15" y1="15" x2="21" y2="21" />
-                <line x1="4" y1="4" x2="9" y2="9" />
-              </svg>
-              <span id="btn-convert-label">Convert Sekarang</span>
-            </button>
+            <button id="btn-erase-cancel" type="button" class="btn btn-secondary">Batal</button>
+            <button id="btn-erase-apply" type="button" class="btn btn-primary">Terapkan</button>
           </div>
         </div>
-      </section>
-    </main>
+      </div>
+    </div>
 
     <footer class="info-footer">
-      <p><strong>Format didukung:</strong> PDF ⇄ Word (DOCX), PDF ⇄ Excel (XLSX), PDF ⇄ Gambar (JPG/PNG).</p>
+      <p><strong>Fitur lengkap:</strong> PDF ⇄ Word, Excel, JPG/PNG &amp; Editor Halaman PDF (Hapus, Geser, Portrait/Landscape, Hapus Bagian).</p>
       <p>Diproses 100% di browser menggunakan pdf.js, docx, SheetJS, pdf-lib &amp; JSZip.</p>
     </footer>
   </div>

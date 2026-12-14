@@ -4,6 +4,7 @@ import {
   getFileCategory,
   mergeImagesToSinglePdf,
 } from './converter.js';
+import { initPdfEditor } from './pdf-editor.js';
 
 /* ============================================================================
  * Application State
@@ -750,7 +751,29 @@ function bindEvents() {
   el.btnMergeImages.addEventListener('click', handleMergeAllImages);
 }
 
+function initWorkspaceTabs() {
+  const tabConvert = document.getElementById('tab-convert');
+  const tabEditor = document.getElementById('tab-editor');
+  const panelConvert = document.getElementById('panel-convert');
+  const panelEditor = document.getElementById('panel-editor');
+  if (!tabConvert || !tabEditor || !panelConvert || !panelEditor) return;
+
+  function activate(which) {
+    const isEditor = which === 'editor';
+    tabConvert.setAttribute('aria-selected', String(!isEditor));
+    tabEditor.setAttribute('aria-selected', String(isEditor));
+    panelConvert.classList.toggle('hidden', isEditor);
+    panelEditor.classList.toggle('hidden', !isEditor);
+  }
+
+  tabConvert.addEventListener('click', () => activate('convert'));
+  tabEditor.addEventListener('click', () => activate('editor'));
+}
+
 initTheme();
 bindEvents();
 setMode('auto');
+initWorkspaceTabs();
+initPdfEditor();
+
 
