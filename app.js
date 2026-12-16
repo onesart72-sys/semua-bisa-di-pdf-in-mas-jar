@@ -5,6 +5,7 @@ import {
   mergeImagesToSinglePdf,
 } from './converter.js';
 import { initPdfEditor } from './pdf-editor.js';
+import { initPdfMerger } from './pdf-merge.js';
 
 /* ============================================================================
  * Application State
@@ -752,22 +753,24 @@ function bindEvents() {
 }
 
 function initWorkspaceTabs() {
-  const tabConvert = document.getElementById('tab-convert');
-  const tabEditor = document.getElementById('tab-editor');
-  const panelConvert = document.getElementById('panel-convert');
-  const panelEditor = document.getElementById('panel-editor');
-  if (!tabConvert || !tabEditor || !panelConvert || !panelEditor) return;
+  const tabs = [
+    { key: 'convert', btn: document.getElementById('tab-convert'), panel: document.getElementById('panel-convert') },
+    { key: 'editor', btn: document.getElementById('tab-editor'), panel: document.getElementById('panel-editor') },
+    { key: 'merge', btn: document.getElementById('tab-merge'), panel: document.getElementById('panel-merge') },
+  ];
 
   function activate(which) {
-    const isEditor = which === 'editor';
-    tabConvert.setAttribute('aria-selected', String(!isEditor));
-    tabEditor.setAttribute('aria-selected', String(isEditor));
-    panelConvert.classList.toggle('hidden', isEditor);
-    panelEditor.classList.toggle('hidden', !isEditor);
+    for (const t of tabs) {
+      if (!t.btn || !t.panel) continue;
+      const active = t.key === which;
+      t.btn.setAttribute('aria-selected', String(active));
+      t.panel.classList.toggle('hidden', !active);
+    }
   }
 
-  tabConvert.addEventListener('click', () => activate('convert'));
-  tabEditor.addEventListener('click', () => activate('editor'));
+  for (const t of tabs) {
+    if (t.btn) t.btn.addEventListener('click', () => activate(t.key));
+  }
 }
 
 initTheme();
@@ -775,5 +778,6 @@ bindEvents();
 setMode('auto');
 initWorkspaceTabs();
 initPdfEditor();
+initPdfMerger();
 
 

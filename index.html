@@ -67,6 +67,13 @@
         </svg>
         Atur &amp; Edit Halaman PDF
       </button>
+      <button id="tab-merge" type="button" role="tab" class="ws-tab" aria-selected="false" aria-controls="panel-merge">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M8 6h13" /><path d="M8 12h13" /><path d="M8 18h13" />
+          <path d="M3 6h.01" /><path d="M3 12h.01" /><path d="M3 18h.01" />
+        </svg>
+        Gabung PDF
+      </button>
     </div>
 
     <div id="panel-convert" role="tabpanel" aria-labelledby="tab-convert">
@@ -294,6 +301,105 @@
       </div>
     </div>
 
+    <div id="panel-merge" class="hidden" role="tabpanel" aria-labelledby="tab-merge">
+      <div class="workspace">
+        <div id="merge-alert" class="alert-banner hidden" role="alert">
+          <div>
+            <strong id="merge-alert-title">Perhatian</strong>
+            <span id="merge-alert-msg"></span>
+          </div>
+          <button id="merge-alert-close" class="alert-close" type="button">Tutup</button>
+        </div>
+
+        <section
+          id="merge-dropzone"
+          class="dropzone"
+          role="button"
+          tabindex="0"
+          aria-label="Unggah 2 atau lebih file PDF untuk digabungkan"
+        >
+          <input id="merge-file-input" type="file" class="sr-only" multiple accept=".pdf,application/pdf" />
+          <div class="dropzone-left">
+            <div class="dropzone-icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                <polyline points="14 2 14 8 20 8" />
+                <line x1="12" y1="18" x2="12" y2="12" />
+                <line x1="9" y1="15" x2="15" y2="15" />
+              </svg>
+            </div>
+            <div class="dropzone-copy">
+              <p id="merge-dropzone-title" class="dropzone-title">Seret &amp; lepas 2 atau lebih file PDF di sini, atau klik untuk memilih</p>
+              <p id="merge-dropzone-sub" class="dropzone-sub">Gabungkan banyak file PDF menjadi satu dokumen secara berurutan tanpa batas &amp; tanpa watermark</p>
+            </div>
+          </div>
+          <div class="dropzone-formats" aria-hidden="true">
+            <span class="format-chip">2+ File PDF</span>
+            <span class="format-chip">Atur Urutan</span>
+            <span class="format-chip">Tanpa Kompresi Ulang</span>
+          </div>
+          <span id="merge-dropzone-add-btn" class="btn-pick-inline hidden" aria-hidden="true">
+            + Tambah PDF
+          </span>
+        </section>
+
+        <section id="merge-card" class="queue-card hidden" aria-label="Daftar PDF yang akan digabung">
+          <div class="queue-toolbar">
+            <div class="queue-summary">
+              <span id="merge-summary-count" class="queue-count">0 file PDF</span>
+              <span id="merge-summary-meta" class="queue-meta">Total 0 halaman</span>
+            </div>
+            <span class="queue-meta">Seret baris atau klik ↑ / ↓ untuk mengatur urutan penggabungan</span>
+          </div>
+
+          <ul id="merge-file-list" class="merge-list"></ul>
+
+          <div class="merge-output-row">
+            <label for="merge-output-name" class="inline-control" style="font-weight:600;color:var(--ink);">
+              Nama file hasil (opsional):
+            </label>
+            <input
+              id="merge-output-name"
+              type="text"
+              class="input-sm"
+              placeholder="Contoh: laporan-lengkap.pdf"
+              aria-label="Nama file PDF hasil penggabungan"
+            />
+          </div>
+
+          <div id="merge-progress-wrap" class="merge-progress-box hidden">
+            <div class="file-progress-wrap">
+              <div class="progress-track">
+                <div id="merge-progress-fill" class="progress-fill"></div>
+              </div>
+              <div class="progress-meta">
+                <span id="merge-progress-text" class="status-text">Menyiapkan...</span>
+                <span id="merge-progress-pct" class="mono">0%</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="queue-footer">
+            <div class="footer-left">
+              <button id="btn-merge-clear" type="button" class="btn btn-ghost-danger">
+                Hapus Semua
+              </button>
+            </div>
+            <div class="footer-right">
+              <button id="btn-merge-run" type="button" class="btn btn-success" disabled>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                  <polyline points="7 10 12 15 17 10" />
+                  <line x1="12" y1="15" x2="12" y2="3" />
+                </svg>
+                <span id="btn-merge-run-label">Gabungkan &amp; Download PDF</span>
+              </button>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+
     <!-- Modal Hapus Bagian di Dalam Halaman -->
     <div id="erase-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="erase-modal-title">
       <div class="modal-dialog">
@@ -328,7 +434,7 @@
     </div>
 
     <footer class="info-footer">
-      <p><strong>Fitur lengkap:</strong> PDF ⇄ Word, Excel, JPG/PNG &amp; Editor Halaman PDF (Hapus, Geser, Portrait/Landscape, Hapus Bagian).</p>
+      <p><strong>Fitur lengkap:</strong> Konversi PDF ⇄ Word/Excel/JPG, Editor Halaman PDF (Hapus, Geser, Portrait/Landscape, Hapus Bagian) &amp; Gabung 2+ PDF.</p>
       <p>Diproses 100% di browser menggunakan pdf.js, docx, SheetJS, pdf-lib &amp; JSZip.</p>
     </footer>
   </div>
